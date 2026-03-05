@@ -54,8 +54,8 @@ class BndBuildAction(
   private val bndfile: RegularFileProperty,
   private val bnd: Provider<String>,
   private val layout: ProjectLayout,
-  private val entryCompression: ZipEntryCompression,
-  private val preserveFileTimestamps: Boolean,
+  private val entryCompression: Provider<ZipEntryCompression>,
+  private val preserveFileTimestamps: Provider<Boolean>,
 ) : Action<Task> {
   constructor(
     extension: BundleTaskExtension,
@@ -137,13 +137,13 @@ class BndBuildAction(
 
         val bundleJar = Jar(archiveFileName, archiveCopyFile)
 
-        if (builder.getProperty(Constants.REPRODUCIBLE) == null && !preserveFileTimestamps) {
+        if (builder.getProperty(Constants.REPRODUCIBLE) == null && !preserveFileTimestamps.get()) {
           builder.setProperty(Constants.REPRODUCIBLE, "true")
         }
         if (builder.getProperty(Constants.COMPRESSION) == null) {
           builder.setProperty(
             Constants.COMPRESSION,
-            when (entryCompression) {
+            when (entryCompression.get()) {
               ZipEntryCompression.STORED -> Jar.Compression.STORE.name
               else -> Jar.Compression.DEFLATE.name
             },

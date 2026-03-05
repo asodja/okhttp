@@ -22,6 +22,7 @@ import org.gradle.jvm.toolchain.JavaToolchainService
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.named
+import org.gradle.kotlin.dsl.assign
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 fun Project.applyJavaModules(

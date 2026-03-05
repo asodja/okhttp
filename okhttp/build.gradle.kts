@@ -331,7 +331,8 @@ afterEvaluate {
     ) {
       // Work around robolectric requirements and limitations
       // https://cs.android.com/android-studio/platform/tools/base/+/mirror-goog-studio-main:build-system/gradle-core/src/main/java/com/android/build/gradle/tasks/factory/AndroidUnitTest.java;l=339
-      allJvmArgs = allJvmArgs.filter { !it.startsWith("--add-opens") }
+      // TODO: Not migrated
+      // allJvmArgs = allJvmArgs.get().filter { !it.startsWith("--add-opens") }
     }
   }
 }
